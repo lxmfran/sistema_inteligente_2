@@ -5,8 +5,8 @@ from pso import dpso
 from tsp_problem import parse_tsp_file
 
 
-FILE_PATH = "eil51.tsp"
-MAX_FES = 10000
+FILE_PATH = "d493.tsp"
+MAX_FES = 1000000
 
 print(f"Cargando {FILE_PATH}")
 

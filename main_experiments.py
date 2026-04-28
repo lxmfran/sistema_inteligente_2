@@ -20,14 +20,14 @@ def calcular_metricas(resultados, optimo_real):
     return best, mean, gap, re, dpp
 
 
-FILE_PATH = "eil51.tsp"
-OPTIMO_CONOCIDO = 426.0
+FILE_PATH = "d493.tsp"
+OPTIMO_CONOCIDO = 35002.0
 
 print(f"Cargando instancia: {FILE_PATH}")
 coords, distances = parse_tsp_file(FILE_PATH)
 
 NUM_EJECUCIONES = 10
-MAX_FES = 10000
+MAX_FES = 200
 
 print(f"\nINICIANDO EXPERIMENTO: {NUM_EJECUCIONES} EJECUCIONES INDEPENDIENTES")
 print("-" * 60)
@@ -39,7 +39,7 @@ history_pso = []
 for ejecucion in range(NUM_EJECUCIONES):
     print(f"PSO - Ejecucion {ejecucion + 1}")
 
-    best_route, best_cost, cost_history = dpso(distances, max_fes=MAX_FES)
+    best_route, best_cost, cost_history = dpso(distances, max_fes=1000000)
 
     resultados_pso.append(best_cost)
     solution_pso.append(best_route)
@@ -82,8 +82,8 @@ os.makedirs("fotos", exist_ok=True)
 i = resultados_pso.index(best_pso)
 j = resultados_aco.index(best_aco)
 
-TSPPlotter.plot_complete(coords, solution_pso[i], best_pso, history_pso[i], "Best PSO", "fotos/PSO.png", False)
-TSPPlotter.plot_complete(coords, solution_aco[j], best_aco, history_aco[j], "Best ACO", "fotos/ACO.png", False)
+TSPPlotter.plot_complete(coords, solution_pso[i], best_pso, history_pso[i], "Best PSO", "fotos/PSO.png", True)
+TSPPlotter.plot_complete(coords, solution_aco[j], best_aco, history_aco[j], "Best ACO", "fotos/ACO.png", True)
 TSPPlotter.plot_statistics([resultados_pso, resultados_aco], ["PSO", "ACO"])
 
 file_format(resultados_pso, resultados_aco, "results.csv")
